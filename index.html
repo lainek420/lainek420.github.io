@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laine Kaminski – CMHC Intern Candidate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ── Tokens ─────────────────────────────── */
+    :root {
+      --off-white:   #F5F0E8;
+      --cream:       #FAF6EF;
+      --terracotta:  #B8644A;
+      --sage:        #6B7C5E;
+      --sage-light:  #8FA880;
+      --fern:        #4A6840;
+      --moss:        #3D4F35;
+      --deep-moss:   #2A3D22;
+      --canopy:      #1E3018;
+      --bark:        #2A2118;
+      --warm-gray:   #8A7E72;
+      --bloom-pop:   #EAA397;
+      --sage-mist:   #EEF2E8;
+      --forest-mist: #E6EDE0;
+    }
+
+    ::selection        { background: var(--bloom-pop); color: var(--bark); }
+    ::-webkit-selection { background: var(--bloom-pop); color: var(--bark); }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--bark);
+      line-height: 1.75;
+      background:
+        linear-gradient(180deg,
+          #F7F2EA 0%,
+          #F2EDE3 8%,
+          #EEE9DC 16%,
+          #EAE8DA 25%,
+          #E8EBDC 35%,
+          #E4EAD6 45%,
+          #E6EDD8 55%,
+          #EAECDc 65%,
+          #EDE8D8 75%,
+          #F0EAD8 85%,
+          #F4EFE4 93%,
+          #F7F2EA 100%
+        );
+      background-attachment: fixed;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── Nav ──────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(74, 104, 64, 0.12);
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--fern); }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.65; }
+
+    /* ── Hero ─────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 10rem 4rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.1;
+      color: var(--bark);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--warm-gray);
+      max-width: 420px;
+      margin-bottom: 2rem;
+      line-height: 1.9;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fern);
+      border: 1px solid rgba(74, 104, 64, 0.35);
+      border-radius: 2px;
+      padding: 0.35rem 0.8rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      background: var(--terracotta);
+      padding: 0.9rem 2.25rem;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn:hover {
+      background: var(--moss);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(61, 79, 53, 0.22);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fern);
+      border: 1px solid var(--fern);
+      padding: 0.9rem 2.25rem;
+      border-radius: 2px;
+      margin-left: 1rem;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-outline:hover {
+      background: var(--fern);
+      color: var(--off-white);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 4px;
+      filter: saturate(0.88);
+    }
+
+    /* ── Section shared ───────────────────────── */
+    .section {
+      padding: 7rem 4rem;
+    }
+
+    .section.alt {
+      background: linear-gradient(180deg, var(--forest-mist) 0%, var(--sage-mist) 50%, var(--forest-mist) 100%);
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-inner.narrow {
+      max-width: 760px;
+    }
+
+    .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      color: var(--bark);
+      margin-bottom: 2rem;
+    }
+
+    .section p {
+      font-size: 1rem;
+      color: var(--warm-gray);
+      line-height: 1.9;
+      margin-bottom: 1.25rem;
+      max-width: 660px;
+    }
+
+    /* ── Document card ────────────────────────── */
+    .doc-actions {
+      margin-bottom: 1.75rem;
+    }
+
+    .doc-card {
+      background: #FDFAF5;
+      border: 1px solid rgba(74, 104, 64, 0.14);
+      border-radius: 4px;
+      padding: 4rem 4.5rem;
+      box-shadow: 0 4px 32px rgba(42, 33, 24, 0.07), 0 1px 4px rgba(42, 33, 24, 0.05);
+    }
+
+    /* Cover letter */
+    .letter-body p {
+      font-size: 0.95rem;
+      line-height: 1.95;
+      color: #3A3028;
+      margin-bottom: 1.4rem;
+      max-width: none;
+    }
+
+    .letter-sig {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #3A3028;
+      line-height: 2;
+    }
+
+    .letter-sig strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .letter-sig a {
+      border-bottom: 1px solid rgba(74, 104, 64, 0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .letter-sig a:hover { color: var(--fern); border-color: var(--fern); }
+
+    /* Resume */
+    .resume-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bark);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .resume-tagline {
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .resume-rule {
+      border: none;
+      border-top: 1.5px solid rgba(184, 100, 74, 0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    .resume-section-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .resume-entry {
+      margin-bottom: 2rem;
+    }
+
+    .resume-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .resume-entry-org {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--bark);
+    }
+
+    .resume-entry-role {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--bark);
+      margin-top: 0.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .resume-entry-date {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .resume-entry ul {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .resume-entry ul li {
+      font-size: 0.88rem;
+      color: #5A4E45;
+      line-height: 1.85;
+      margin-bottom: 0.35rem;
+    }
+
+    .resume-sub-role {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--bark);
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .resume-edu-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .resume-edu-list > li {
+      font-size: 0.88rem;
+      color: #5A4E45;
+      line-height: 1.85;
+      margin-bottom: 0.6rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .resume-edu-list > li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+    }
+
+    .resume-edu-list > li strong { font-weight: 500; color: var(--bark); }
+
+    .edu-date {
+      float: right;
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      margin-left: 1rem;
+    }
+
+    .edu-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      padding-left: 0.75rem;
+      margin-top: -0.1rem;
+    }
+
+    /* ── Video placeholder ───────────────────── */
+    .video-placeholder {
+      background: linear-gradient(135deg, var(--forest-mist), var(--sage-mist));
+      border: 1px solid rgba(74, 104, 64, 0.2);
+      border-radius: 4px;
+      aspect-ratio: 16 / 9;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--warm-gray);
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+    }
+
+    .video-play-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(74, 104, 64, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--sage);
+    }
+
+    .video-wrapper {
+      max-width: 760px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(42, 33, 24, 0.1);
+    }
+
+    .video-wrapper iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+    }
+
+    /* ── FAQ ─────────────────────────────────── */
+    .faq-item {
+      border-bottom: 1px solid rgba(74, 104, 64, 0.18);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.8rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .faq-question-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--bark);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--sage);
+      transition: transform 0.25s, color 0.2s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--fern); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-item.open .faq-answer { max-height: 600px; }
+
+    .faq-answer-inner { padding-bottom: 1.8rem; }
+
+    .faq-answer-inner p {
+      font-size: 0.95rem;
+      color: var(--warm-gray);
+      line-height: 1.9;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    /* ── Contact ─────────────────────────────── */
+    .contact-info {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--bark);
+    }
+
+    .contact-value a {
+      border-bottom: 1px solid rgba(74, 104, 64, 0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .contact-value a:hover { color: var(--fern); border-color: var(--fern); }
+
+    /* ── Footer ───────────────────────────────── */
+    footer {
+      padding: 2.5rem 4rem;
+      background: linear-gradient(135deg, var(--canopy) 0%, var(--deep-moss) 50%, var(--moss) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--off-white);
+      opacity: 0.8;
+    }
+
+    footer .copy {
+      font-size: 0.75rem;
+      color: var(--off-white);
+      opacity: 0.4;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Responsive ───────────────────────────── */
+    @media (max-width: 900px) {
+      nav    { padding: 1.25rem 1.75rem; }
+      .nav-links { gap: 1rem; }
+      .nav-link  { display: none; }
+      .hero  { grid-template-columns: 1fr; padding: 8rem 1.75rem 4rem; }
+      .hero-image { margin-top: 2.5rem; }
+      .hero-image img { height: 420px; object-position: center 15%; }
+      .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; text-align: center; }
+      .section { padding: 5rem 1.75rem; }
+      .doc-card { padding: 2.5rem 1.5rem; }
+      .resume-row { flex-direction: column; gap: 0.1rem; }
+      .edu-date { float: none; display: block; }
+      footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 2rem 1.75rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-name">Laine Kaminski</span>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#cover-letter" class="nav-link">Cover Letter</a>
+      <a href="#resume" class="nav-link">Resume</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Graduate student.<br><em>Future counselor.</em></h1>
+      <p class="hero-sub">I'm Laine Kaminski — a Clinical Mental Health Counseling graduate student seeking supervised clinical training placement beginning January 2028.</p>
+      <div class="hero-tags">
+        <span class="tag">CMHC · UWA</span>
+        <span class="tag">Practicum + Internship I &amp; II</span>
+        <span class="tag">January 2028</span>
+        <span class="tag">Somatic &amp; Trauma-Informed</span>
+      </div>
+      <a href="#cover-letter" class="btn">Read my cover letter</a>
+      <a href="#resume" class="btn-outline">View resume</a>
+    </div>
+    <div class="hero-image">
+      <img src="laine.jpg" alt="Laine Kaminski" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <div class="section-inner narrow">
+      <span class="label">About</span>
+      <h2>Combining systems thinking<br>with person-centered practice.</h2>
+      <p>Over the past decade, my professional path has woven together two threads: the precision of enterprise technology consulting and the depth of somatic, body-based healing work. As a Solutions Architect at Salesforce and a Psychosomatic Practitioner and yoga teacher, I've spent years learning how to meet people exactly where they are — in boardrooms, in studios, and in 1:1 coaching spaces.</p>
+      <p>Now I'm bringing that full self into graduate study at the University of West Alabama, where I'm pursuing my M.A. in Clinical Mental Health Counseling. I'm oriented toward trauma-informed, somatic, and person-centered approaches, and I'm committed to showing up as a dedicated student of psychotherapy — curious, grounded, and genuinely eager to learn.</p>
+      <p>This website is an extension of my application materials. I wanted to offer sites a fuller picture of who I am and where I'm headed — not just a document, but a person.</p>
+    </div>
+  </section>
+
+  <!-- COVER LETTER -->
+  <section class="section" id="cover-letter">
+    <div class="section-inner narrow">
+      <span class="label">Cover Letter</span>
+      <h2>A note to potential sites.</h2>
+      <div class="doc-actions">
+        <a href="cover-letter.pdf" download class="btn-outline">↓ Download PDF</a>
+      </div>
+      <div class="doc-card">
+        <div class="letter-body">
+          <p>Hello!</p>
+          <p>My name is Laine Kaminski, and I am a graduate student in the Clinical Mental Health Counseling program at the University of West Alabama. I am reaching out to apply for a supervised clinical training placement beginning in January 2028, starting with Practicum and continuing through Internship I and II. I would be honored to contribute to your clinical team while developing my foundational counseling skills.</p>
+          <p>First and foremost, I am approaching my practicum and internship as a dedicated student of psychotherapy. Under the supervision of a qualified licensed mental health professional, I am eager to gain hands-on experience in core clinical activities and develop my therapeutic style and skills. To further strengthen my clinical toolkit and support clients, I plan to complete foundational EMDR training concurrently with my practicum, along with other modality trainings like Brainspotting, IFS, and Somatic Experiencing (I know it's a journey!).</p>
+          <p>Over the past decade, my professional path has combined systems thinking with person-centered practice. As a Psychosomatic Practitioner (Integrative Psych Institute), CoActive Certified Coach, and Certified Yoga Teacher (RYT-200 with additional training in Yoga Nidra, Yin, and Restorative modalities), I have spent over ten years facilitating 1:1 and group spaces centered on stress regulation and mind-body awareness. Additionally, my background as a consultant, as well as my volunteer work facilitating <em>I Am Remarkable</em> self-advocacy workshops, has strengthened my professionalism, thoroughness with documentation, active listening skills, and ability to work collaboratively with individuals from diverse backgrounds.</p>
+          <p>If you have internship openings for January 2028, I'd love to share additional details regarding my program requirements, supervision expectations, and the university affiliation agreement. The University of West Alabama reviews and approves both the site and supervisor prior to the start of any clinical hours, and I can provide all necessary documentation to make the process as seamless as possible for your team.</p>
+          <p>Thank you very much for your consideration and the vital work you do for others. Please let me know if you would be available for a brief conversation or if there is a formal application process I should follow.</p>
+          <div class="letter-sig">
+            <p>Warmly,</p>
+            <strong>Laine Kaminski</strong>
+            Clinical Mental Health Counseling Graduate Student<br>
+            University of West Alabama<br>
+            412-335-5238 &nbsp;·&nbsp; <a href="mailto:kaminskil@uwa.edu">kaminskil@uwa.edu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="section alt" id="resume">
+    <div class="section-inner narrow">
+      <span class="label">Resume</span>
+      <h2>Background &amp; experience.</h2>
+      <div class="doc-actions">
+        <a href="resume.pdf" download class="btn-outline">↓ Download PDF</a>
+      </div>
+      <div class="doc-card">
+
+        <div class="resume-name">Laine Kaminski</div>
+        <div class="resume-tagline">Combining Systems Thinking with Person-Centered Practice</div>
+        <hr class="resume-rule" />
+
+        <div class="resume-section-title">Work Experience</div>
+
+        <div class="resume-entry">
+          <div class="resume-row">
+            <span class="resume-entry-org">Yoga Teacher + Somatic Coach</span>
+            <span class="resume-entry-date">2014 – Present</span>
+          </div>
+          <ul>
+            <li>Design, build, and facilitate immersive community events and wellness retreats blending somatic practices and relaxation tools</li>
+            <li>As a yoga teacher, create a safe container for students to explore their inner worlds using breath and movement; practice attunement to room energetics and subtle body signals to create accessible and enjoyable classes</li>
+            <li>As a somatic coach, utilize active listening, coaching techniques, and somatic tools in 1:1 and group settings to facilitate creativity and change in adults</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-row">
+            <span class="resume-entry-org">Salesforce</span>
+            <span class="resume-entry-date">May 2020 – Present</span>
+          </div>
+          <div class="resume-sub-role">Solutions Architect (Consultant)</div>
+          <ul>
+            <li>Lead architecture and implementation for enterprise customers, enabling client digital transformations; use active listening to "diagnose" client problems and create tailored technology solutions</li>
+            <li>Translate highly complex enterprise technology into clear, actionable learning sessions for executive and technical audiences</li>
+            <li>Achieved and maintained perfect 5/5 CSAT scores across multiple customer engagements</li>
+            <li>Design and deliver impactful multi-day technical training workshops tailored to diverse backgrounds, using before-and-after survey results to inform improvements</li>
+          </ul>
+          <div class="resume-sub-role">Senior Solutions Engineer</div>
+          <ul>
+            <li>Launched and scaled the global Solutions Engineering function for Net Zero Cloud, designing early technical enablement materials internally and externally</li>
+            <li>Led technical discovery sessions with enterprise clients, mapping complex data and sustainability goals to product-driven platform features</li>
+            <li>Delivered highly engaging live product demonstrations to senior stakeholders and large audiences, handling real-time troubleshooting under pressure</li>
+            <li>Awarded "Creating Enviable Culture" and "Going the Extra Mile"</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-row">
+            <span class="resume-entry-org">HipTen &nbsp;·&nbsp; Solutions Consultant</span>
+            <span class="resume-entry-date">Jan 2018 – May 2020</span>
+          </div>
+          <ul>
+            <li>Managed a diverse book of clients, leading full technology implementation lifecycles from discovery to deployment</li>
+            <li>As 1 of 5 foundational employees, took full ownership of end-user training, documentation creation, technical system configuration, and GTM strategy</li>
+            <li>Created communications expectations and company operating manuals for cross-functional collaboration</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-row">
+            <span class="resume-entry-org">lululemon &nbsp;·&nbsp; Keyleader</span>
+            <span class="resume-entry-date">2014 – 2018</span>
+          </div>
+          <ul>
+            <li>Developed and maintained community and key relationship strategies to drive sales and community engagement</li>
+            <li>Planned and executed special events and promotion programs, forming valuable relationships with the local community</li>
+            <li>Inspired, supervised, and developed 15 teammates through hands-on brand, culture, and job training</li>
+          </ul>
+        </div>
+
+        <hr class="resume-rule" />
+
+        <div class="resume-section-title">Education + Certifications</div>
+
+        <ul class="resume-edu-list">
+          <li>
+            <strong>University of West Alabama</strong>
+            <span class="edu-date">2026–2028</span>
+            <span class="edu-sub">M.A. Clinical Mental Health Counseling</span>
+          </li>
+          <li>
+            <strong>The Pennsylvania State University</strong>
+            <span class="edu-date">2010–2015</span>
+            <span class="edu-sub">BA in Strategic Communications</span>
+          </li>
+          <li><strong>CoActive Certified Coach</strong> &nbsp;·&nbsp; CoActive Training Institute</li>
+          <li><strong>Psychosomatic Practitioner</strong> &nbsp;·&nbsp; Integrative Psych Institute</li>
+          <li>
+            <strong>Certified Yoga Teacher (RYT-200)</strong> &nbsp;·&nbsp; Yoga Alliance
+            <span class="edu-sub">Additional certifications: Yin, Yoga Nidra, Restorative</span>
+          </li>
+          <li><strong>Sustainability &amp; Behavior Change Certification</strong> &nbsp;·&nbsp; UC San Diego</li>
+          <li><strong>Business Sustainability Management Certification</strong> &nbsp;·&nbsp; University of Cambridge</li>
+        </ul>
+
+        <hr class="resume-rule" />
+
+        <div class="resume-section-title">Volunteer Experience</div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-org" style="font-size: 0.9rem; margin-bottom: 0.4rem;">Facilitator &nbsp;·&nbsp; I Am Remarkable (A Google Initiative)</div>
+          <ul>
+            <li>Facilitate 90-minute empowerment workshops helping underrepresented groups navigate workplace bias by celebrating personal achievements and building self-advocacy skills</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-org" style="font-size: 0.9rem; margin-bottom: 0.4rem;">Lasagna Love</div>
+          <ul>
+            <li>Prepare and deliver homemade meals directly to local families experiencing food insecurity to foster community support</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-org" style="font-size: 0.9rem; margin-bottom: 0.4rem;">Earthwatch Expeditions</div>
+          <ul>
+            <li>Served as a citizen scientist gathering field data in hands-on conservation tasks alongside leading researchers to directly support active scientific studies</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-org" style="font-size: 0.9rem; margin-bottom: 0.4rem;">Solana Center for Environmental Innovation</div>
+          <ul>
+            <li>Environmental justice volunteer work including community organization events, beach cleanups, and composting workshops</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO VIDEO -->
+  <section class="section" id="video">
+    <div class="section-inner narrow">
+      <span class="label">Intro Video</span>
+      <h2>Meet me in person.</h2>
+      <p style="margin-bottom: 2rem;">Sometimes a document only goes so far. This short video is a chance to meet me, hear how I think, and get a sense of who I am before we connect.</p>
+
+      <!-- When you have a YouTube URL, replace the div below with:
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        </div>
+      -->
+      <div class="video-placeholder">
+        <div class="video-play-icon">▶</div>
+        <span>Intro video coming soon</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <div class="section-inner narrow">
+      <span class="label">Common Questions</span>
+      <h2>Things you might want to know.</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">How many internship/practicum hours are required by your program?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Are you able to attend weekly supervision during business hours?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Will you need to lead a group in your practicum/internship to obtain your hours?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Are you open/able to do telehealth appointments for some of your hours?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What therapeutic modalities or frameworks have you been trained in or resonated with so far?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Why did you decide to pursue counseling as a vocation?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What populations and issues are you most interested in working with?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What draws you to working with the populations and issues you listed above?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Describe a time you received constructive or critical feedback. How did you respond and what did you learn?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What does being a culturally responsive counselor mean to you?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>[Add your answer here.]</p>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-inner narrow">
+      <span class="label">Get in touch</span>
+      <h2>Let's connect.</h2>
+      <p>If your site has openings for January 2028, or you'd like to learn more about my program requirements and supervision expectations, I'd love to hear from you. I'm happy to have a brief conversation or follow a formal application process — whichever works best for your team.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:kaminskil@uwa.edu">kaminskil@uwa.edu</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">412-335-5238</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Program</span>
+          <span class="contact-value">M.A. CMHC · University of West Alabama</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="name">Laine Kaminski</span>
+    <span class="copy">Clinical Mental Health Counseling · University of West Alabama · 2026–2028</span>
+  </footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
