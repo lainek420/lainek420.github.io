@@ -508,6 +508,70 @@
       margin-bottom: 0;
     }
 
+    /* ── Handbook ───────────────────────────────── */
+    .handbook-intro {
+      max-width: 660px;
+      margin-bottom: 2rem;
+    }
+
+    .handbook-download {
+      margin-bottom: 2.5rem;
+    }
+
+    .handbook-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .handbook-tile {
+      background: #FDFAF5;
+      border: 1px solid rgba(74, 104, 64, 0.14);
+      border-radius: 4px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 2px 12px rgba(42, 33, 24, 0.05);
+    }
+
+    .handbook-tile-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .handbook-tile h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--bark);
+      margin-bottom: 0.75rem;
+    }
+
+    .handbook-tile ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .handbook-tile ul li {
+      font-size: 0.84rem;
+      color: var(--warm-gray);
+      line-height: 1.75;
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .handbook-tile ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+    }
+
+    @media (max-width: 900px) {
+      .handbook-tiles { grid-template-columns: 1fr; }
+    }
     /* ── Contact ─────────────────────────────── */
     .contact-info {
       display: flex;
@@ -590,7 +654,8 @@
       <a href="#about" class="nav-link">About</a>
       <a href="#cover-letter" class="nav-link">Cover Letter</a>
       <a href="#resume" class="nav-link">Resume</a>
-      <a href="#faq" class="nav-link">FAQ</a>
+       <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#handbook" class="nav-link">Handbook</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
     </div>
   </nav>
@@ -632,7 +697,7 @@
       <span class="label">Cover Letter</span>
       <h2>A Note to Potential Sites </h2>
       <div class="doc-actions">
-        <a href="cover-letter.pdf" download class="btn-outline">↓ Download PDF</a>
+        <a href="cover-letter.pdf" download="Laine Kaminski_CoverLetter.pdf" class="btn-outline">↓ Download PDF</a>
       </div>
       <div class="doc-card">
         <div class="letter-body">
@@ -660,7 +725,7 @@
       <span class="label">Resume</span>
       <h2>My Background & Experience</h2>
       <div class="doc-actions">
-        <a href="resume.pdf" download class="btn-outline">↓ Download PDF</a>
+        <a href="resume.pdf" download="Laine Kaminski_Resume.pdf" class="btn-outline">↓ Download PDF</a>
       </div>
       <div class="doc-card">
 
@@ -940,6 +1005,55 @@
     </div>
   </section>
 
+  <!-- HANDBOOK -->
+  <section class="section" id="handbook">
+    <div class="section-inner">
+      <span class="label">Program Resources</span>
+      <h2>UWA Field Experience Handbook.</h2>
+      <p class="handbook-intro">The University of West Alabama provides this handbook to prospective sites. It covers everything from hour requirements and supervision expectations to supervisor qualifications and the affiliation agreement process. A quick-reference summary is below; the full 58-page document is available to download.</p>
+      <div class="handbook-download">
+        <a href="handbook.pdf" download="UWA Field Experience Handbook.pdf" class="btn-outline">↓ Download Handbook (PDF)</a>
+      </div>
+      <div class="handbook-tiles">
+
+        <div class="handbook-tile">
+          <span class="handbook-tile-label">Hour Requirements</span>
+          <h4>Time at a glance</h4>
+          <ul>
+            <li><strong>Practicum (CO 558)</strong> — 100 total hours: 40 direct, 60 indirect</li>
+            <li><strong>Internship I (CO 549)</strong> — 300 total hours: 120 direct, 180 indirect</li>
+            <li><strong>Internship II (CO 590)</strong> — 300 total hours: 120 direct, 180 indirect</li>
+            <li>Telehealth hours capped at 50% of direct hours</li>
+            <li>Private practice sites not approved for Practicum</li>
+          </ul>
+        </div>
+
+        <div class="handbook-tile">
+          <span class="handbook-tile-label">Supervision Requirements</span>
+          <h4>What's required each week</h4>
+          <ul>
+            <li>1 hour/week individual supervision with on-site supervisor</li>
+            <li>1.5 hours/week group supervision (may be provided by UWA)</li>
+            <li>Supervision must occur throughout the entire placement</li>
+            <li>UWA Faculty Supervisor also conducts site visits each semester</li>
+          </ul>
+        </div>
+
+        <div class="handbook-tile">
+          <span class="handbook-tile-label">Supervisor Qualifications &amp; Affiliation</span>
+          <h4>What UWA requires of sites</h4>
+          <ul>
+            <li>Min. master's degree in counseling or related field</li>
+            <li>LPC, LCPC, LMHC (preferred), LMFT, Licensed Psychologist, or LCSW</li>
+            <li>Min. 2 years post-master's experience in relevant specialty</li>
+            <li>Formal MOU (affiliation agreement) required before hours begin</li>
+            <li>UWA reviews and approves both site and supervisor in advance</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
   <!-- FOOTER -->
   <footer>
     <span class="name">Laine Kaminski</span>
